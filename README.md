@@ -119,6 +119,23 @@ Test-set J over all loads (lower is better): no-LLM control plane 0.453, MAS-RL 
 seed 4 never improved on its initial policy), latency-weighted 0.467, recovery-weighted 0.466, random ranking
 0.504, gated priority 0.574.
 
+## Zero decision time (`results/latency0/`, paper Section 6.4, Supplement S2)
+
+`config.latency0.json` repeats the LLM run of `config.medium.json` (8 windows, load 0.9, failure seed 1,
+same model digest, temperature 0, seed 42) but charges every LLM decision 0 s on the simulated clock
+(`llm.decision_latency: 0`), so the result separates inference time from ranking quality. The LLM still
+ranks every decision live; cached responses are reused only for prompts that match exactly.
+
+```bash
+python run_experiment.py --config config.latency0.json --out results/latency0 --strategies agentic --audit
+python scripts/summarize_latency0.py   # compares with results/medium/per_run.csv
+```
+
+The released run used Ollama 0.40.20 on an RTX 3060 Laptop GPU (`results/latency0/system_info.txt`);
+because the charged decision time is fixed, hardware affects only wall-clock time. Mean over the 8 windows:
+latency 4,571 s (no-LLM 4,589 s; LLM with measured decision time 5,802 s), recovery 980 s (no-LLM 420 s;
+measured 1,282 s), gate rejection of LLM proposals 5.8% (measured 50.5%).
+
 ### Exact replay without Ollama
 
 `scripts/replay_without_ollama.py` replays the LLM runs purely from the response cache (any cache miss raises an error):
