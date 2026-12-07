@@ -1,0 +1,5 @@
+﻿Experiment C - system info (collected 2026-12-06 20:15)
+GPU: NVIDIA GeForce RTX 3060 Laptop GPU, 592.00, 6144 MiB
+ollama -v: ollama version is 0.40.20
+Model: llama3:latest ID 365c0bd3c000
+Pre-run GPU split at num_ctx 2048: 17%/83% CPU/GPU (29/33 layers offloaded)

@@ -1,0 +1,23 @@
+﻿
+=== Mean over 8 windows (load 0.9, seed 1) ===
+                    avg_latency_s  util_pct  avg_recovery_s  violation_rate_pct  fairness_jain  avg_decision_latency_s
+strategy                                                                                                              
+agentic @ 0 s             4570.85     40.37          980.41                 0.0           0.73                    0.00
+agentic @ measured        5801.65     44.89         1281.75                 0.0           0.69                    5.37
+agentic-nollm             4589.43     40.69          419.51                 0.0           0.72                    0.00
+
+=== Mean task latency per window (s) ===
+strategy    agentic @ 0 s  agentic @ measured  agentic-nollm  0s_minus_nollm
+window_id                                                                   
+cell1_h222          214.0               419.0          217.0            -3.0
+cell2_h384         5225.0              5564.0         6200.0          -975.0
+cell3_h414         8862.0              9746.0         8174.0           689.0
+cell4_h198         1470.0              3266.0         1477.0            -7.0
+cell5_h444         9930.0             10653.0         9930.0             0.0
+cell6_h372         1435.0              2042.0         1466.0           -31.0
+cell7_h396         9145.0              9299.0         8978.0           167.0
+cell8_h408          285.0              5424.0          274.0            11.0
+
+Windows where LLM @ 0 s has lower latency than no-LLM: 4 of 8
+
+DONE. Tell Claude the latency-0 run has finished.

@@ -6,3 +6,4 @@ results/*
 !results/medium/
 !results/grid/
 !results/masrl/
+!results/latency0/
